@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background: dark navy rounded square (app icon shape) -->
+  <rect width="200" height="200" rx="40" fill="#0f172a"/>
+
+  <!-- ── Eagle / Águia ──────────────────────────────────────── -->
+
+  <!-- Left wing — upper primary feathers -->
+  <path d="M 100,88 C 72,74 42,60 8,60 L 8,76 C 42,76 72,90 100,100 Z" fill="#f59e0b"/>
+  <!-- Left wing — lower secondary feathers (depth) -->
+  <path d="M 100,100 C 72,90 42,84 8,94 L 8,76 C 42,76 72,90 100,100 Z" fill="#d97706"/>
+
+  <!-- Right wing — upper primary feathers -->
+  <path d="M 100,88 C 128,74 158,60 192,60 L 192,76 C 158,76 128,90 100,100 Z" fill="#f59e0b"/>
+  <!-- Right wing — lower secondary feathers -->
+  <path d="M 100,100 C 128,90 158,84 192,94 L 192,76 C 158,76 128,90 100,100 Z" fill="#d97706"/>
+
+  <!-- Body (chest tapers to tail) -->
+  <path d="M 92,96 C 89,118 88,138 100,158 C 112,138 111,118 108,96 Z" fill="#f59e0b"/>
+
+  <!-- Tail feathers — center -->
+  <path d="M 96,155 C 94,164 96,173 100,176 C 104,173 106,164 104,155 Z" fill="#f59e0b"/>
+  <!-- Tail — left side feather -->
+  <path d="M 92,153 C 88,162 88,172 93,174 L 94,163 Z" fill="#d97706"/>
+  <!-- Tail — right side feather -->
+  <path d="M 108,153 C 112,162 112,172 107,174 L 106,163 Z" fill="#d97706"/>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="66" rx="20" ry="24" fill="#f59e0b"/>
+
+  <!-- Hooked beak (facing right) -->
+  <path d="M 116,59 C 130,57 136,65 131,73 C 127,70 120,67 116,59 Z" fill="#d97706"/>
+  <path d="M 116,65 L 129,69 L 121,78 L 115,72 Z" fill="#d97706"/>
+
+  <!-- Eye -->
+  <circle cx="110" cy="60" r="6" fill="#0f172a"/>
+  <circle cx="111.8" cy="58.5" r="2" fill="white"/>
+
+  <!-- Crown feathers (3 upward spikes) -->
+  <path d="M 90,46 L 86,34 L 93,44 Z" fill="#f59e0b"/>
+  <path d="M 100,44 L 100,31 L 103,44 Z" fill="#f59e0b"/>
+  <path d="M 110,46 L 114,34 L 107,44 Z" fill="#f59e0b"/>
+</svg>

@@ -1,0 +1,30 @@
+<?php
+// config.local.php.example
+// Copie este arquivo para config.local.php e preencha com as credenciais reais.
+// config.local.php está no .gitignore — NUNCA commite o arquivo com credenciais.
+
+$isLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1', ['127.0.0.1', '::1']);
+
+if ($isLocal) {
+    // --- AMBIENTE LOCAL (WAMP) ---
+    define('DB_HOST',  'localhost');
+    define('DB_USER',  'root');
+    define('DB_PASS',  '');
+    define('DB_NAME',  'vendas_local');
+    define('BASE_URL', 'http://localhost/vendasaguia');
+    define('SSL_VERIFY', false);
+} else {
+    // --- AMBIENTE PRODUÇÃO ---
+    define('DB_HOST',  'localhost');
+    define('DB_USER',  'seu_usuario_db');
+    define('DB_PASS',  'sua_senha_db');
+    define('DB_NAME',  'seu_banco_db');
+    define('BASE_URL', 'https://seudominio.com.br');
+    define('SSL_VERIFY', true);
+}
+
+define('SV_TOKEN',          'seu_token_suasvendas');
+define('SV_CLIENTE_HEADER', 'seu_header_cliente');
+define('SYS_PASSWORD',      'sua_senha_do_sistema');
+define('WEBHOOK_SECRET',    ''); // Deixe vazio para desativar, ou coloque um token aleatório
+?>

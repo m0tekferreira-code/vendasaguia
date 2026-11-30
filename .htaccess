@@ -1,0 +1,16 @@
+# Bloqueia acesso direto a arquivos sensíveis via URL
+<FilesMatch "\.(log|json|jsonl|txt|sql|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Bloqueia acesso à pasta de logs
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^logs/ - [F,L]
+</IfModule>
+
+# Bloqueia acesso direto à pasta src/ (classes internas)
+<IfModule mod_rewrite.c>
+    RewriteRule ^src/ - [F,L]
+    RewriteRule ^docs/ - [F,L]
+</IfModule>
