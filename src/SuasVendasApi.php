@@ -122,6 +122,7 @@ class SuasVendasApi
     public function getPedido($id) { return $this->request("Pedido/{$id}", 'GET'); }
     public function createPedido($data) { return $this->request('Pedido', 'POST', $data); }
     public function updatePedido($id, $data) { return $this->request("Pedido/{$id}", 'PUT', $data); }
+    public function deletePedido($id) { return $this->request("Pedido/{$id}", 'DELETE'); }
     
     // Itens do Pedido
     public function getPedidoItens($params = []) { return $this->request('PedidoItem', 'GET', $params); }

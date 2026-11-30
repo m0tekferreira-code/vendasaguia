@@ -541,15 +541,17 @@ class AiTools {
                              break;
                          }
                      }
-                     if ($target === null) $target = $listaProdutos[0];
-
-                     // Mapeia para formato esperado
-                     $produto = [
-                         'id' => $target['prod_id'] ?? $target['id'],
-                         'preco' => $target['prod_precoVenda'] ?? $target['precoVenda'] ?? 0,
-                         'codigo' => $target['prod_codigo'] ?? $target['codigo'] ?? $codProd,
-                         'descricao' => $target['prod_descricao'] ?? $target['descricao'] ?? 'Produto API'
-                     ];
+                     if ($target !== null) {
+                         $produto = [
+                             'id'        => $target['prod_id'] ?? $target['id'],
+                             'preco'     => $target['prod_precoVenda'] ?? $target['precoVenda'] ?? 0,
+                             'codigo'    => $target['prod_codigo'] ?? $target['codigo'] ?? $codProd,
+                             'descricao' => $target['prod_descricao'] ?? $target['descricao'] ?? 'Produto API'
+                         ];
+                     }
+                     // $target === null: API não achou código exato — $produto permanece null
+                     // e cai em $itensFalhos; não usa o primeiro resultado para evitar
+                     // adicionar produto errado ao pedido
                  }
             }
             
@@ -576,13 +578,17 @@ class AiTools {
             }
         }
 
-        // Se nenhum item foi adicionado, o pedido está vazio — retorna erro
+        // Se nenhum item foi adicionado, cancela o cabeçalho vazio no ERP
         if (empty($itensAdicionados)) {
-            $this->logPedidoIA('ERRO', $idPedido, "Nenhum item adicionado. Falhas: " . json_encode($itensFalhos));
+            // Tenta DELETE; se a API não permitir, muda o status para "CA" (cancelado)
+            $del = $this->svApi->deletePedido($idPedido);
+            if (isset($del['error'])) {
+                $this->svApi->updatePedido($idPedido, ['pedi_status' => 'CA']);
+            }
+            $this->logPedidoIA('ERRO', $idPedido, "Nenhum item adicionado — pedido cancelado/excluído no ERP. Falhas: " . json_encode($itensFalhos));
             return [
-                "sucesso"   => false,
-                "mensagem"  => "Pedido criado no sistema (ID: $idPedido) mas nenhum item foi adicionado. Verifique os códigos dos produtos.",
-                "id_pedido" => $idPedido,
+                "sucesso"    => false,
+                "mensagem"   => "Não foi possível adicionar nenhum produto ao pedido. O pedido foi cancelado no sistema. Verifique os códigos informados.",
                 "itens_erro" => $itensFalhos
             ];
         }
