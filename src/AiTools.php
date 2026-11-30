@@ -533,16 +533,15 @@ class AiTools {
                  $listaProdutos = isset($resApiProd['items']) ? $resApiProd['items'] : $resApiProd;
 
                  if(is_array($listaProdutos) && !empty($listaProdutos)) {
-                     // Pega o primeiro que tenha código exato ou o primeiro da busca
+                     $target = null; // reset obrigatório entre itens
                      foreach($listaProdutos as $p) {
                          $pCodigo = $p['prod_codigo'] ?? $p['codigo'] ?? '';
-                         // Se a busca for exata, melhor. Se não, pega o primeiro mesmo.
                          if ($pCodigo == $codProd) {
                              $target = $p;
                              break;
                          }
                      }
-                     if (!isset($target)) $target = $listaProdutos[0];
+                     if ($target === null) $target = $listaProdutos[0];
 
                      // Mapeia para formato esperado
                      $produto = [
@@ -577,21 +576,31 @@ class AiTools {
             }
         }
 
-        // Log Sucesso Final
+        // Se nenhum item foi adicionado, o pedido está vazio — retorna erro
+        if (empty($itensAdicionados)) {
+            $this->logPedidoIA('ERRO', $idPedido, "Nenhum item adicionado. Falhas: " . json_encode($itensFalhos));
+            return [
+                "sucesso"   => false,
+                "mensagem"  => "Pedido criado no sistema (ID: $idPedido) mas nenhum item foi adicionado. Verifique os códigos dos produtos.",
+                "id_pedido" => $idPedido,
+                "itens_erro" => $itensFalhos
+            ];
+        }
+
         $detalhesLog = [
             "total_estimado" => $totalPedido,
-            "itens_ok" => $itensAdicionados,
-            "itens_falha" => $itensFalhos
+            "itens_ok"       => $itensAdicionados,
+            "itens_falha"    => $itensFalhos
         ];
         $this->logPedidoIA('SUCESSO', $idPedido, json_encode($detalhesLog));
 
         return [
-            "sucesso" => true,
-            "mensagem" => "Pedido criado com sucesso!",
-            "id_pedido" => $idPedido,
-            "itens_ok" => $itensAdicionados,
-            "itens_erro" => $itensFalhos,
-            "total_estimado" => $totalPedido
+            "sucesso"         => true,
+            "mensagem"        => "Pedido criado com sucesso!",
+            "id_pedido"       => $idPedido,
+            "itens_ok"        => $itensAdicionados,
+            "itens_erro"      => $itensFalhos,
+            "total_estimado"  => $totalPedido
         ];
     }
     

@@ -113,7 +113,6 @@ O Gemini tem acesso a 4 ferramentas que ele decide quando usar:
 - Busca multi-palavra no MySQL local (AND entre palavras)
 - Se encontrar muitos resultados (>10): retorna 3 exemplos e pede refinamento
 - Envia automaticamente as fotos dos produtos via Evolution API antes de responder
-- Fallback: busca direto na API do SuasVendas se o banco local não tiver
 
 ### `buscar_cliente_por_cpf_cnpj(documento)`
 - Busca primeiro no MySQL local (cache) — mais rápido
